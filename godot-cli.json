@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/@benfeather/godot-cli/project.schema.json",
+  "version": 1,
+  "engine": {
+    "minimumVersion": "4.7.0",
+    "memoryGB": 1.5,
+    "headlessClaimGB": 0.5
+  },
+  "tests": {
+    "shards": 1,
+    "testBudget": 5
+  }
+}
