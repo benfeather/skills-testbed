@@ -52,7 +52,7 @@ func _held_controls() -> int:
 		held |= Round.Held.LEFT
 	if Input.is_action_pressed(&"move_right"):
 		held |= Round.Held.RIGHT
-	if Input.is_action_just_pressed(&"launch"):
+	if Input.is_action_pressed(&"launch"):
 		held |= Round.Held.LAUNCH
 	return held
 
