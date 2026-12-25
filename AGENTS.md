@@ -2,7 +2,7 @@
 
 A brick breaker in Godot 4.7 (GDScript) and `levels`, the TypeScript tool that validates and packs its levels. The repo is a test bench for agent skill evals, so it stays small, original and fast.
 
-Run everything in the dev shell: `nix develop`, or `nix develop --command <command>`. In a fresh checkout, run `bun install --frozen-lockfile`, then `bunx --no-install godot-cli setup`. Godot runs only through `godot-cli`.
+Every program the checks need is on the `PATH` already, so nothing goes through `nix`. In a fresh checkout, run `bun install --frozen-lockfile`, then `bunx --no-install godot-cli setup`. Godot runs only through `godot-cli`.
 
 ## Checks
 

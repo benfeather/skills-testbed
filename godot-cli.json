@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/@benfeather/godot-cli/project.schema.json",
   "version": 1,
+  "devShell": "none",
   "engine": {
     "minimumVersion": "4.7.0",
     "memoryGB": 1.5,
