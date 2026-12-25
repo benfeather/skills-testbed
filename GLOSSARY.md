@@ -7,6 +7,7 @@
 - **Serve**: the ball resting on the paddle, at the start and after a lost ball, until the **launch**.
 - **Rally**: the play between a launch and the ball's loss. The ball gains speed at each paddle bounce of it.
 - **Chain**: the bricks broken since the ball last left the paddle. Each brick of a chain scores more, up to a limit.
+- **Par**: the most points a level can give, which the score line sets the score against.
 - **Strength**: the hits that break a brick. A **solid** brick has none and never breaks; every other is **breakable**.
 - **Level**: a title, a ball speed, a paddle width and a grid of bricks. A **level file** is its source.
 - **Pack**: the one file the game loads its levels from, written only by the `levels` tool.

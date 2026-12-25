@@ -12,12 +12,14 @@ const _FONT_SIZE := 16
 
 var _level: Level
 var _round: Round
+var _par: int
 
 
 ## Shows `played`, a round of `level`, from now on.
 func show_round(level: Level, played: Round) -> void:
 	_level = level
 	_round = played
+	_par = Par.of(level)
 
 
 func _process(_delta: float) -> void:
@@ -34,8 +36,8 @@ func _draw() -> void:
 	_draw_units(_round.paddle, _PADDLE)
 	_draw_units(_round.ball, _BALL)
 	var status := (
-		"%s    score %d    balls %d    bricks %d"
-		% [_level.title, _round.score, _round.lives, _round.bricks_left]
+		"%s    score %d of %d    balls %d    bricks %d"
+		% [_level.title, _round.score, _par, _round.lives, _round.bricks_left]
 	)
 	_draw_text(status, 24)
 	match _round.phase:
