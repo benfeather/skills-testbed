@@ -35,3 +35,19 @@ func test_a_saved_replay_plays_as_the_round_it_recorded() -> void:
 	var played := reopened.play(level)
 	assert_eq(Replay.final_state(played), Replay.final_state(live))
 	assert_eq(Replay.counters(played), Replay.counters(live))
+
+
+func test_a_saved_replay_keeps_its_lap() -> void:
+	var level := LevelBuilder.from_rows(["..22222222.."])
+	var replay := Replay.new()
+	replay.lap = 2
+	var live := Round.new(level, replay.seed_value, replay.lap)
+	for _step in 300:
+		var held := Autopilot.follow(live, 0.3)
+		replay.add_step(held)
+		live.step(held)
+	var path := "res://.tmp/lap.replay"
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	file.store_string(replay.to_text(live))
+	file.close()
+	assert_eq(Replay.final_state(Replay.open(path).play(level)), Replay.final_state(live))

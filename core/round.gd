@@ -10,6 +10,8 @@ enum Held { LEFT = 1, RIGHT = 2, LAUNCH = 4 }
 
 ## The lives a round starts with.
 const START_LIVES := 3
+## What each lap of the levels adds to the ball's speed at a serve, in percent.
+const LAP_GAIN := 10
 ## The paddle's speed, in units per step.
 const PADDLE_SPEED := 6 * Field.UNIT
 ## What each paddle bounce adds to the ball's speed, in units per step.
@@ -52,14 +54,15 @@ var _velocity := Vector2i.ZERO
 var _random := RandomNumberGenerator.new()
 
 
-func _init(level: Level, seed_value: int) -> void:
+func _init(level: Level, seed_value: int, lap := 0) -> void:
 	_random.seed = seed_value
 	_bricks = level.bricks
 	for brick in _bricks:
 		_hits_left.append(brick.strength)
 		if not brick.is_solid():
 			bricks_left += 1
-	_serve_speed = level.ball_speed
+	var lapped := roundi(level.ball_speed * (100 + LAP_GAIN * lap) / 100.0)
+	_serve_speed = mini(lapped, MAX_BALL_SPEED)
 	var paddle_size := Vector2i(level.paddle_width, Field.PADDLE_HEIGHT)
 	paddle = Rect2i(Vector2i((Field.SIZE.x - paddle_size.x) >> 1, Field.PADDLE_TOP), paddle_size)
 	_serve()

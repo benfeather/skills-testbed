@@ -7,6 +7,8 @@ const LAST_REPLAY := "user://last.replay"
 
 var _levels: Array[Level]
 var _level_index := 0
+## The laps of the levels made so far, each of which serves the ball faster.
+var _lap := 0
 var _round: Round
 var _replay: Replay
 
@@ -34,6 +36,8 @@ func _physics_process(_delta: float) -> void:
 	if _round.is_over():
 		_save_replay()
 		if _round.phase == Round.Phase.WON:
+			if _level_index == 0:
+				_lap += 1
 			_level_index = (_level_index + 1) % _levels.size()
 
 
@@ -42,7 +46,7 @@ func _start_round() -> void:
 	_replay = Replay.new()
 	_replay.level_id = level.id
 	_replay.seed_value = randi()
-	_round = Round.new(level, _replay.seed_value)
+	_round = Round.new(level, _replay.seed_value, _lap)
 	_board.show_round(level, _round)
 
 

@@ -13,6 +13,8 @@ const _CONTROLS: Dictionary[String, int] = {
 var level_id := ""
 ## The round's seed.
 var seed_value := 0
+## The laps of the levels made before the round.
+var lap := 0
 ## The final state when recorded, as final_state() gives it; empty if the file holds none.
 var recorded_state := {}
 
@@ -30,6 +32,7 @@ static func open(path: String) -> Replay:
 	var replay := Replay.new()
 	replay.level_id = fields["level"]
 	replay.seed_value = fields["seed"]
+	replay.lap = fields.get("lap", 0)
 	replay.recorded_state = fields.get("final", {})
 	var inputs: String = fields["inputs"]
 	for run in inputs.split(", ", false):
@@ -67,7 +70,7 @@ func add_step(held: int) -> void:
 
 ## Plays every recorded step on `level` and returns the round as they leave it.
 func play(level: Level) -> Round:
-	var played := Round.new(level, seed_value)
+	var played := Round.new(level, seed_value, lap)
 	for held in _held:
 		played.step(held)
 	return played
@@ -78,6 +81,7 @@ func to_text(played: Round) -> String:
 	var fields := {
 		"level": level_id,
 		"seed": seed_value,
+		"lap": lap,
 		"inputs": _input_runs(),
 		"final": final_state(played),
 	}

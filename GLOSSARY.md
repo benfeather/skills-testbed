@@ -9,6 +9,7 @@
 - **Chain**: the bricks broken since the ball last left the paddle. Each brick of a chain scores more, up to a limit.
 - **Strength**: the hits that break a brick. A **solid** brick has none and never breaks; every other is **breakable**.
 - **Level**: a title, a ball speed, a paddle width and a grid of bricks. A **level file** is its source.
+- **Lap**: one time through all the pack's levels. Each lap made serves the ball a tenth of the level's speed faster.
 - **Pack**: the one file the game loads its levels from, written only by the `levels` tool.
 - **Replay**: a level, a seed and the controls held on every step, with the **final state** they led to.
 - **Final state**: a round's phase, score, lives, bricks left and ball position: what two plays are compared by.

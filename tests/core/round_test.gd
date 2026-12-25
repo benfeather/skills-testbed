@@ -194,6 +194,19 @@ func test_the_counters_count_the_steps_and_grow_with_the_work() -> void:
 	assert_gt(played.collision_tests, tests_early)
 
 
+func test_each_lap_serves_the_ball_a_tenth_faster() -> void:
+	var level := LevelBuilder.from_rows([FULL_ROW])
+	var served: Array[float] = []
+	for lap in 3:
+		var played := Round.new(level, 3, lap)
+		_hold(played, Round.Held.LAUNCH, 1)
+		var before := played.ball.position
+		_hold(played, 0, 1)
+		served.append(Vector2(played.ball.position - before).length())
+	assert_almost_eq(served[1] / served[0], 1.1, 0.01)
+	assert_almost_eq(served[2] / served[0], 1.2, 0.01)
+
+
 func _round(rows: Array[String]) -> Round:
 	return Round.new(LevelBuilder.from_rows(rows), 1)
 
