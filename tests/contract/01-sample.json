@@ -1,0 +1,6 @@
+{
+  "title": "Contract sample",
+  "ballSpeed": 180,
+  "paddleWidth": 64,
+  "rows": ["#..........3", ".1.........."]
+}
