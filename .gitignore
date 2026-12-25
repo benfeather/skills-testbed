@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Godot
+.godot/
+/addons/godot_cli_mcp
+
+# Tool output
+.tmp/
+
+# Logs
+*.log
+
+# OS and editor
+.DS_Store
+.idea/
+.vscode/
+
+# Env
+.env
+.env.*
+
+# Local agent worktrees
+.agents/worktrees/

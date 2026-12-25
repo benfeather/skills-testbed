@@ -1,0 +1,33 @@
+{
+  "name": "skills-testbed",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small Godot game and a TypeScript level tool: a test bench for agent skill evals.",
+  "type": "module",
+  "scripts": {
+    "check": "scripts/gate.sh",
+    "fmt": "oxfmt --check",
+    "fmt:fix": "oxfmt && godot-cli format",
+    "godot": "godot-cli",
+    "levels": "bun tools/levels/src/main.ts",
+    "lint": "oxlint --max-warnings 0",
+    "pack": "bun tools/levels/src/main.ts pack levels --out packs/main.slatepack",
+    "replay": "scripts/replay.sh",
+    "shot": "godot-cli scene shot game/game.tscn --setup scripts/keyboard_shot.gd --settle-frames 30 --resolution 640x480 --out .tmp/shot",
+    "test:game": "godot-cli test",
+    "test:levels": "bun --bun vitest run",
+    "try-patch": "scripts/try-patch.sh",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@benfeather/godot-cli": "^0.8.1",
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "@types/bun": "^1.5.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "bun@1.4.4"
+}
