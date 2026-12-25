@@ -15,6 +15,8 @@ A level goes from a **level file**, written by hand, through `levels pack` into 
 
 In a row, `.` is an empty cell, `1`, `2` or `3` a brick of that strength, and `#` a solid brick. A level has at least one breakable brick, and the ball can reach every one of them. No other field is allowed.
 
+`levels check` follows the ball through the grid's own cells, coming in from below. The strips of the field beside and above the grid are no way round: no level may ask the player for that shot.
+
 ## Pack
 
 Two lines of UTF-8 text, each ending in a newline:
