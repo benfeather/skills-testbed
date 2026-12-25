@@ -144,6 +144,29 @@ describe('levels pack', () => {
   })
 })
 
+describe('levels draw', () => {
+  it('draws the wall in a frame, its empty cells blank', () => {
+    const { status, output } = runCli(['draw', levelFile('01-wall.json')])
+    expect(status).toBe(0)
+    expect(output.split('\n').slice(0, 5)).toEqual([
+      'wall',
+      '+------------+',
+      '|1          2|',
+      '|            |',
+      '|  ##33      |',
+    ])
+    expect(output.endsWith('+------------+')).toBe(true)
+  })
+
+  it('draws every level at one size, in play order', () => {
+    levelFile('02-tall.json', { rows: Array.from({ length: 9 }, () => '1...........') })
+    levelFile('01-low.json')
+    const pictures = runCli(['draw', folder]).output.split('\n\n')
+    expect(pictures.map((picture) => picture.split('\n')[0])).toEqual(['low', 'tall'])
+    expect(new Set(pictures.map((picture) => picture.split('\n').length)).size).toBe(1)
+  })
+})
+
 describe('levels show', () => {
   it('counts the breakable and the solid bricks', () => {
     const out = path.join(folder, 'out.slatepack')

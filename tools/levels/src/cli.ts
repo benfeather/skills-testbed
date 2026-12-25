@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 
+import { draw } from './drawing.ts'
 import { readPack, writePack } from './pack.ts'
 import type { PackedLevel } from './pack.ts'
 import { readLevels } from './source.ts'
@@ -9,6 +10,7 @@ import type { Source } from './source.ts'
 const USAGE = `levels check PATH...                    validate level files, or folders of them
 levels pack PATH... --out PACK          validate them and write the pack the game loads
 levels pack PATH... --out PACK --check  write nothing; fail when PACK is out of date
+levels draw PATH...                     draw each level's wall in a frame, all of one size
 levels show PACK                        list a pack's levels`
 
 /** What a command printed, and its exit status: 0 done, 1 refused, 2 a wrong command line. */
@@ -31,6 +33,9 @@ export function runCli(args: readonly string[]): CliResult {
     }
     if (command === 'pack' && paths.length > 0 && values.out !== undefined) {
       return pack(paths, values.out, values.check)
+    }
+    if (command === 'draw' && paths.length > 0) {
+      return drawAll(paths)
     }
     if (command === 'show' && paths[0] !== undefined) {
       return show(paths[0])
@@ -65,6 +70,12 @@ function pack(paths: readonly string[], out: string, isCheck: boolean): CliResul
   return existsSync(out) && readFileSync(out, 'utf8') === text
     ? { status: 0, output: `${out} is up to date` }
     : { status: 1, output: `${out} is out of date: run it again without --check` }
+}
+
+function drawAll(paths: readonly string[]): CliResult {
+  const source = readLevels(paths)
+  const pictures = source.levels.map((level) => draw(level))
+  return refusal(source) ?? { status: 0, output: pictures.join('\n\n') }
 }
 
 function show(file: string): CliResult {

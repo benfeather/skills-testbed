@@ -25,6 +25,7 @@ bun run check                                    # the gate: every check and bot
 bun run test:game                                # the GUT tests of the core, the loader and the replays
 bun run test:levels                              # the vitest tests of the tool
 bun run levels check levels                      # validate level files
+bun run levels draw levels                       # draw every level's wall
 bun run pack                                     # pack levels/ for the game
 scripts/replay.sh replays/stone-steps-60s.replay   # a replay's final state and counters, as JSON
 scripts/try-patch.sh change.patch                # the tests against a patched copy of the source
