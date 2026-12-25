@@ -24,6 +24,9 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed(&"pause"):
+		toggle_pause()
+		return
 	if _round.is_over():
 		if Input.is_action_just_pressed(&"launch"):
 			_start_round()
@@ -35,6 +38,15 @@ func _physics_process(_delta: float) -> void:
 		_save_replay()
 		if _round.phase == Round.Phase.WON:
 			_level_index = (_level_index + 1) % _levels.size()
+
+
+## Stops the round where it stands, or lets a stopped one go on.
+func toggle_pause() -> void:
+	if _round.is_over():
+		return
+	var tree := get_tree()
+	tree.paused = not tree.paused
+	_board.is_paused = tree.paused
 
 
 func _start_round() -> void:

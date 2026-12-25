@@ -15,7 +15,7 @@ You need [Nix](https://nixos.org) with flakes, which provides Godot, Bun and the
 nix develop
 bun install --frozen-lockfile
 bunx --no-install godot-cli setup
-godot                                            # play: arrows or A and D, space launches
+godot                                            # play: arrows or A and D, space launches, P pauses
 ```
 
 ## Commands

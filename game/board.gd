@@ -10,6 +10,9 @@ const _PADDLE := Color("d9e2ec")
 const _BALL := Color("ffffff")
 const _FONT_SIZE := 16
 
+## Whether the round is stopped, which the board says over it.
+var is_paused := false
+
 var _level: Level
 var _round: Round
 
@@ -38,6 +41,9 @@ func _draw() -> void:
 		% [_level.title, _round.score, _round.lives, _round.bricks_left]
 	)
 	_draw_text(status, 24)
+	if is_paused:
+		_draw_text("paused: P to go on", 400)
+		return
 	match _round.phase:
 		Round.Phase.SERVING:
 			_draw_text("arrows move, space launches", 400)

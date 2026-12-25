@@ -35,4 +35,4 @@ Use it to show that a new test fails on a planted bug, or that the tests pass on
 bun run shot
 ```
 
-It plays the scene with real key events, fails unless they launch the ball and move the paddle, and writes `.tmp/shot/01-current.png`. To play it yourself, run `godot` in the repo: the arrow keys or A and D move, and space launches.
+It plays the scene with real key events, fails unless they launch the ball and move the paddle, and writes `.tmp/shot/01-current.png`. To play it yourself, run `godot` in the repo: the arrow keys or A and D move, space launches, and P pauses.
